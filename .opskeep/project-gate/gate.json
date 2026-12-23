@@ -1,0 +1,58 @@
+{
+  "skill": "Opskeep-project-gate",
+  "version": "1.1.0",
+  "project": "Church Suite",
+  "status": "approved",
+  "approved_at": "2026-12-23T13:10:23Z",
+  "approval_method": "chat",
+  "implementation_authorized": false,
+  "next_gate": "opskeep-elliot-design",
+  "direction": {
+    "id": "A",
+    "name": "Sunday Morning Desk"
+  },
+  "decisions": {
+    "confirmed": 39,
+    "inferred": 0,
+    "open": 0,
+    "blocking": 0,
+    "confirmed_explicitly": 38,
+    "confirmed_by_gate_approval": 1
+  },
+  "state_hash": "133dd797225517b4",
+  "files": {
+    "PROJECT.md": "2a7526972e8e2d2e6fee1c4fbc9f52955e2b1004d45b1dbb042ae4aae9520284",
+    "assumptions.md": "964110b5a89cee70ece4c58aa3d3573fce1490f967fc115bf6b8b56cf7742ebd",
+    "decisions.yaml": "c161dba32438f03f3d7d11719246785841f3acc89196d7dc8ad0adb83eacbb66",
+    "tokens.json": "3ae2747a89d5f201f296fd7f29b03dc3fb0c16b7e55b958c3446ad2560f1f225",
+    "intake.yaml": "73a39df63fee190257008c49ccf1e3f7e465300f742008640af8acd2278927c5",
+    "DESIGN.md": "315d8abf348e66a6519ad309383bc7e6c93a4a6fde631cef7196f8e9365ef814",
+    "screens.md": "4728f74fe52493f3cae8476758c710ed221cee76ece3c5f91530eb4c6fabc4f4",
+    "components.md": "70d051ab7100e3df91bfcfd5a4dad79de388a37b6a00b091d3cee17d08c95c23",
+    "responsive.md": "5fc779059bb0029eafb46a5ced9e174445e3b8d0be13a96ab356ec9c38a26177",
+    "accessibility.md": "56314aec72c29a301a33cc167bb44c11d0bdf1fd40af156035ccf7e3e4430776",
+    "state.json": "d14f280fa9ebaf94b7404290cd0b96982d050dc432d0edb4d2aa223a77251596"
+  },
+  "history": [
+    {
+      "at": "2026-12-23T09:20:06Z",
+      "event": "changes_requested",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-23T09:37:43Z",
+      "event": "approved",
+      "detail": "via chat"
+    },
+    {
+      "at": "2026-12-23T12:44:53Z",
+      "event": "reopened",
+      "detail": "PG-004: Caleb, 23 Dec 2026: Add the cloud recorder and the stream stats to v1, rebuilt for each church, with each church's recordings and stats kept apart from LCA's."
+    },
+    {
+      "at": "2026-12-23T13:10:23Z",
+      "event": "approved",
+      "detail": "via chat"
+    }
+  ]
+}

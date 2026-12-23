@@ -1,0 +1,51 @@
+# Church Suite is a PUBLIC repository. Never commit church data, recordings,
+# LCA details, keys or .env files (security-baseline.yaml CTL-GOV-002).
+
+# Caleb's briefs and reference files stay on the Mac only
+client/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+config.local.*
+cloud-config.txt
+
+# Data, recordings, backups, exports
+*.db
+*.sqlite*
+*.dump
+*.sql.gz
+recordings/
+exports/
+backups/
+*.m3u8
+*.ts
+!*.d.ts
+
+# Build output and dependencies
+node_modules/
+dist/
+out/
+build/
+.next/
+DerivedData/
+*.dmg
+*.exe
+*.msi
+
+# Supabase local state
+supabase/.branches/
+supabase/.temp/
+
+# OS and editor
+.DS_Store
+.vscode/
+.idea/
+
+# Rendered from Opskeep Pro (private) templates; kept on the Mac only
+.opskeep/project-gate/ui/

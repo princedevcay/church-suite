@@ -1,0 +1,1470 @@
+schema_version: '2.3'
+baseline_version: 0.1.0
+record_digest: 711abc2a156962db3635bda31bb7ef8255f7a0eda79162c004335ae8f3554b58
+project:
+  id: PRJ-CHURCH-SUITE
+  name: Church Suite
+  purpose: 'One installable desktop app (Windows Electron, Mac native Swift) that runs a church media desk: scripture and lyrics on screens, stream rewind with a cloud recorder and stats, sound EQ and camera control, with church accounts, staff, paid cloud sync and live translation on the Church Apps website.'
+  owner: Prince Caleb
+  executive_sponsor: Prince Caleb
+  intake:
+    constraint:
+      statement: Caleb's church media tools are separate programs, folders and scripts, so a church media desk has to install, open and learn each one on its own, and most need Caleb to set them up by hand.
+      evidence: Hook-up Player is set up by copying a folder and .bat files to each church PC; Pulp Screen, Shape It and the ATEM phone control are separate installs or pages; church-apps PG-019 says Caleb sets up each Hook-up Player.
+    forces:
+      push: Sunday morning the volunteer juggles several windows and launchers; setup needs Caleb on site.
+      pull: One app on the media desk PC that does scripture, lyrics, stream rewind, sound and cameras.
+      anxiety: Will it run on our old PC and slow internet? Is the download safe? Who helps on a Sunday if it breaks?
+      habit: Separate tools, WhatsApp groups and the one member who knows computers.
+    existing_assets:
+    - Pulp Screen (Electron desktop app, v0.1.0 built)
+    - Hook-up Player (working at LCA Accra, mpv scripts plus cloud recorder)
+    - Shape It (browser EQ, live on church-apps.vercel.app)
+    - ATEM phone control (in use at LCA)
+    - Church Apps showcase site (live)
+    - Church Management (live at LCA)
+    - Reference flow from a competitor demo (summary saved 23 Dec 2026)
+    bet:
+      belief: a church media desk will adopt one app it can install and set up itself
+      wager: a few weeks
+      expected_outcome: churches outside LCA Accra run their Sunday from it without Caleb on site
+      leading_indicator: churches that finish setup on their own and use it each week
+    outcomes:
+    - A church media desk runs scripture, lyrics, stream rewind, sound and cameras from one app
+    - Churches set it up themselves without Caleb on site
+    - Churches ask for Church Management, a website or an app from the samples they saw
+    rejected_options:
+    - option: 'Booth at Night: Dark first, built for the dim media booth.'
+      reason: Looks less like the Church Apps site at first glance; the light theme is the secondary one.
+    - option: 'Big Buttons: Large, plain controls for first-time volunteers.'
+      reason: Fewer things on screen at once; experienced operators will find it slow.
+  regulatory_context:
+  - regime: Ghana Data Protection Act, 2012 (Act 843)
+    status: APPLICABLE
+    notes: Staff names and emails, church contact details and recordings of services are personal data; recordings can reveal religious belief, which the Act treats as special personal data. Data is hosted in the UK (Supabase London) and on the recorder server, so cross-border transfer and registration with the Data Protection Commission must be checked before production. Proposed status; Caleb decides by approving this version. Not legal advice.
+  - regime: Privacy laws of churches outside Ghana (for example UK GDPR, EU GDPR)
+    status: NOT_APPLICABLE
+    notes: This approval covers development and a test setup with sample churches only; no real church outside Ghana is served. Must be assessed again before a production approval that lets such churches sign up.
+  - regime: PCI DSS
+    status: NOT_APPLICABLE
+    notes: Card details are entered only on Paystack's hosted checkout. Church Suite never stores, processes or transmits card data; it keeps only Paystack references and amounts.
+  - regime: Paystack merchant terms
+    status: APPLICABLE
+    notes: Paid cloud extras are charged through Paystack. In this approval scope only Paystack test mode is used.
+  - regime: Supabase terms and data processing agreement
+    status: APPLICABLE
+    notes: Supabase (London region) holds accounts, church content sync and stream stats.
+  - regime: AI provider terms for live translation
+    status: APPLICABLE
+    notes: Only caption text is sent. The chosen provider's data-use and retention terms must say the text is not used for training; checked when the provider is picked (DEC-003).
+  - regime: Apple Developer Program License Agreement (signing and notarization)
+    status: APPLICABLE
+    notes: Design choice for the Mac build. Opening or paying for the account is Caleb's separate decision (DEC-001); until then Mac builds are unsigned test builds for sample churches only.
+  - regime: Microsoft Azure Trusted Signing terms
+    status: APPLICABLE
+    notes: Design choice for the Windows build. Eligibility for Caleb's country and business type has not been checked; opening the account is Caleb's separate decision (DEC-001).
+  - regime: Copyright in song lyrics (for example CCLI licensing)
+    status: APPLICABLE
+    notes: Each church needs its own licence to show lyrics. The app records an author and CCLI number per song but grants no licence. Sample churches use public-domain or self-written songs.
+  - regime: Copyright in Bible translations
+    status: APPLICABLE
+    notes: Imported XML Bibles may be under copyright; the church is responsible for its licence. Sample data uses public-domain translations only (for example KJV, WEB).
+  - regime: NDI SDK and Blackmagic Desktop Video SDK licences
+    status: NOT_APPLICABLE
+    notes: DeckLink and NDI outputs are not in v1 (gate PG-033, Pulp Screen DEC-003). Assess when they are added.
+risk:
+  tier: HIGH
+  mode: FULL
+  rationale:
+  - Accounts for many churches with owner and staff roles (multi-tenant authorization)
+  - Payments for paid cloud extras through Paystack
+  - Recordings of church services, which can reveal religious belief (special personal data under Act 843)
+  - Caption text sent to an outside AI provider
+  - Signed installers and updates that run on church computers and drive what a congregation and stream see
+  - Public source repository
+  likely_production_tier: HIGH
+  assurance:
+    asvs_level: L2
+    slsa_build_level: 2
+    slsa_source_level: 3
+lifecycle:
+  status: APPROVED
+  production_posture: ELIGIBLE_WHEN_APPROVED
+  spike_expires_at: null
+  development_lock: UNLOCKED
+  deployment_lock: LOCKED
+classification_levels:
+- PUBLIC
+- INTERNAL
+- CONFIDENTIAL
+- SENSITIVE
+- RESTRICTED
+assets:
+- id: AST-001
+  name: Account credentials and MFA secrets (owner and staff)
+  classification: RESTRICTED
+  owner: Prince Caleb
+  retention: While the account exists; deleted 30 days after the church leaves
+- id: AST-002
+  name: 'Church content: songs, playlists, service plans, layouts, backgrounds, logos, imported Bibles, sermon notes, settings'
+  classification: CONFIDENTIAL
+  owner: Each church
+  retention: Local copy on the church computer; cloud copy while synced, deleted 30 days after the church leaves
+- id: AST-003
+  name: Recordings of services (cloud recorder)
+  classification: SENSITIVE
+  owner: Each church
+  retention: 2 days by default, as on LCA's recorder; a church may shorten it; deleted with the church
+- id: AST-004
+  name: Stream stats per church
+  classification: INTERNAL
+  owner: Each church
+  retention: 90 days, then deleted
+- id: AST-005
+  name: Caption text sent for live translation
+  classification: CONFIDENTIAL
+  owner: Each church
+  retention: Not stored by Church Suite; in transit only
+- id: AST-006
+  name: Payment records (Paystack references, plan, amounts; no card data)
+  classification: CONFIDENTIAL
+  owner: Prince Caleb
+  retention: As accounting rules require; kept after a church leaves only in the books
+- id: AST-007
+  name: Staff identities and invites (names, emails, roles)
+  classification: CONFIDENTIAL
+  owner: Each church
+  retention: Removed when a staff member is removed; all deleted 30 days after the church leaves
+- id: AST-008
+  name: 'Platform secrets: Supabase service key, Paystack secret key, AI provider keys, SMTP password, recorder tokens, signing credentials'
+  classification: RESTRICTED
+  owner: Prince Caleb
+  retention: Rotated on exposure and at least yearly
+- id: AST-009
+  name: Licence, seat and computer records
+  classification: INTERNAL
+  owner: Prince Caleb
+  retention: While the account exists
+- id: AST-010
+  name: Phone pairing tokens
+  classification: CONFIDENTIAL
+  owner: Each church
+  retention: One service day, kept only in memory on the desk computer
+components:
+- id: CMP-001
+  name: Windows desktop app (Electron, grown from Pulp Screen)
+  exposure: PRIVATE
+  provider: Church computer
+- id: CMP-002
+  name: Mac desktop app (native Swift, grown from Pulp Screen macos-swift)
+  exposure: PRIVATE
+  provider: Church computer
+- id: CMP-003
+  name: Offline speech engine (whisper model files on the computer)
+  exposure: PRIVATE
+  provider: Church computer
+  ai_capability: true
+- id: CMP-004
+  name: Phone companion and remote pages served by the desk app on church Wi-Fi
+  exposure: INTERNAL
+  provider: Church computer
+- id: CMP-005
+  name: 'Church Apps website: sign-up, church dashboard, downloads (Next.js)'
+  exposure: INTERNET
+  provider: Vercel
+- id: CMP-006
+  name: 'Church Suite API: licence, seats, sync, stats ingest, translation, payments webhook (server functions)'
+  exposure: INTERNET
+  provider: Vercel
+- id: CMP-007
+  name: 'Supabase project, London region: Auth, Postgres with row-level security, Storage'
+  exposure: THIRD_PARTY
+  provider: Supabase
+- id: CMP-008
+  name: Paystack checkout and webhooks
+  exposure: THIRD_PARTY
+  provider: Paystack
+- id: CMP-009
+  name: Translation gateway (server-side, jdlcore multi-provider pattern)
+  exposure: INTERNET
+  provider: Vercel
+  ai_capability: true
+- id: CMP-010
+  name: AI provider for caption translation
+  exposure: THIRD_PARTY
+  provider: To be chosen (DEC-003)
+  ai_capability: true
+- id: CMP-011
+  name: Church Suite cloud recorder (new server, separate from LCA's recorder)
+  exposure: INTERNET
+  provider: Separate server, host to be confirmed (DEC-002)
+- id: CMP-012
+  name: Email sender (SMTP mailbox) and Cloudflare Turnstile bot check
+  exposure: THIRD_PARTY
+  provider: SMTP host, Cloudflare
+- id: CMP-013
+  name: Public GitHub repository, build and release pipeline, update feed, signing services
+  exposure: THIRD_PARTY
+  provider: GitHub, Apple notarization, Azure Trusted Signing
+trust_boundaries:
+- id: TB-001
+  name: Internet to website and API
+  from: PUBLIC_INTERNET
+  to:
+  - CMP-005
+  - CMP-006
+  - CMP-009
+- id: TB-002
+  name: Church computer to cloud
+  from: CMP-001
+  to:
+  - CMP-006
+  - CMP-007
+  - CMP-011
+- id: TB-003
+  name: Mac app to cloud
+  from: CMP-002
+  to:
+  - CMP-006
+  - CMP-007
+  - CMP-011
+- id: TB-004
+  name: Church Wi-Fi phones to desk app
+  from: CHURCH_LAN
+  to:
+  - CMP-004
+- id: TB-005
+  name: Server to third parties
+  from: CMP-006
+  to:
+  - CMP-007
+  - CMP-008
+  - CMP-012
+- id: TB-006
+  name: Translation gateway to AI provider
+  from: CMP-009
+  to:
+  - CMP-010
+- id: TB-007
+  name: Church to church (tenant boundary)
+  from: ANY_CHURCH
+  to:
+  - CMP-007
+  - CMP-011
+- id: TB-008
+  name: Public source and build to church computers
+  from: CMP-013
+  to:
+  - CMP-001
+  - CMP-002
+  - CMP-003
+data_flows:
+- id: FLW-001
+  name: Church sign-up and email confirmation
+  origin: Church owner browser
+  processing: Turnstile check, Supabase Auth sign-up, confirmation email
+  destination: Supabase Auth
+  classification: RESTRICTED
+  retention: While the account exists
+  boundaries:
+  - TB-001
+  - TB-005
+- id: FLW-002
+  name: Desk app sign-in and licence check
+  origin: Desk app
+  processing: Owner or staff signs in once; server issues a computer credential bound to the church and seat; licence re-checked, 30 days offline allowed
+  destination: Church Suite API
+  classification: CONFIDENTIAL
+  retention: While the computer is registered
+  boundaries:
+  - TB-002
+  - TB-003
+- id: FLW-003
+  name: Cloud sync of church content
+  origin: Desk app
+  processing: Upload and download of the church's own content under row-level security
+  destination: Supabase Postgres and Storage
+  classification: CONFIDENTIAL
+  retention: Until the church deletes it or 30 days after it leaves
+  boundaries:
+  - TB-002
+  - TB-003
+  - TB-007
+- id: FLW-004
+  name: Live translation of captions
+  origin: Desk app (captions made on the computer)
+  processing: Caption text only, through the gateway, rate and cost limited per church
+  destination: AI provider, translated text back to outputs
+  classification: CONFIDENTIAL
+  retention: Not stored
+  boundaries:
+  - TB-002
+  - TB-006
+- id: FLW-005
+  name: Cloud recording of the church stream
+  origin: Church stream (HLS)
+  processing: Recorder copies the stream per church into that church's own folder
+  destination: Cloud recorder storage
+  classification: SENSITIVE
+  retention: 2 days by default
+  boundaries:
+  - TB-002
+  - TB-007
+- id: FLW-006
+  name: Stream stats upload
+  origin: Desk app
+  processing: Per-computer upload token, stats tagged to the church
+  destination: Church Suite API, Supabase
+  classification: INTERNAL
+  retention: 90 days
+  boundaries:
+  - TB-002
+  - TB-007
+- id: FLW-007
+  name: Payment for cloud extras
+  origin: Church owner browser
+  processing: Paystack hosted checkout; signed webhook verified and re-checked with Paystack before the plan changes
+  destination: Church Suite API
+  classification: CONFIDENTIAL
+  retention: As accounting rules require
+  boundaries:
+  - TB-001
+  - TB-005
+- id: FLW-008
+  name: Phone remote and companion
+  origin: Phones on church Wi-Fi
+  processing: Paired by 6-digit code or QR, fixed actions only, private-address check
+  destination: Desk app
+  classification: CONFIDENTIAL
+  retention: One service day
+  boundaries:
+  - TB-004
+- id: FLW-009
+  name: Installers and updates
+  origin: Release pipeline
+  processing: Signed builds with SHA-256 manifest; the app checks and asks before updating
+  destination: Church computers
+  classification: PUBLIC
+  retention: Every release kept
+  boundaries:
+  - TB-008
+identities:
+- id: ID-001
+  name: Church account owner
+  type: HUMAN
+  authentication: Email and password plus an authenticator app (required)
+  resources:
+  - CMP-005
+  - CMP-006
+  permissions:
+  - manage the church's staff (up to 4)
+  - manage seats and computers (2 seats, up to 4 computers)
+  - pay for cloud extras
+  - export and delete the church's data
+  - manage recordings retention
+  forbidden_actions:
+  - read or change another church's data
+  - raise the seat or staff limits
+  human_approval: Deleting the church or its data asks again and starts the 30-day deletion
+- id: ID-002
+  name: Church staff member
+  type: HUMAN
+  authentication: Email and password; authenticator app optional
+  resources:
+  - CMP-001
+  - CMP-002
+  - CMP-005
+  permissions:
+  - sign a desk computer in to the church
+  - edit church content
+  - run services
+  forbidden_actions:
+  - invite or remove staff
+  - pay
+  - delete the church or its data
+  - see another church
+  human_approval: None beyond the owner's invite
+- id: ID-003
+  name: Registered desk computer
+  type: WORKLOAD
+  authentication: Per-computer credential issued at sign-in, revocable from the dashboard
+  resources:
+  - CMP-006
+  - CMP-007
+  - CMP-011
+  permissions:
+  - sync this church's content
+  - upload this church's stats
+  - request translation within the church's plan
+  - start and play this church's recordings
+  forbidden_actions:
+  - any other church's rows, files or recordings
+  - account, staff or payment changes
+  human_approval: Owner or staff sign-in registers the computer
+- id: ID-004
+  name: Paired phone
+  type: WORKLOAD
+  authentication: 6-digit code or QR, day-long token held in memory
+  resources:
+  - CMP-004
+  permissions:
+  - fixed remote actions and reading sermon notes
+  forbidden_actions:
+  - settings, files, accounts, anything off the church network
+  human_approval: Operator turns phone remotes on and approves pairing
+- id: ID-005
+  name: Platform admin (Caleb)
+  type: HUMAN
+  authentication: Separate admin account with authenticator app
+  resources:
+  - CMP-005
+  - CMP-006
+  - CMP-007
+  - CMP-011
+  permissions:
+  - support and billing views
+  - suspend a church
+  - rotate secrets
+  forbidden_actions:
+  - read recordings or church content without the church's request
+  - use the service key from a church computer
+  human_approval: Caleb himself; deletions and production changes follow the house rule
+- id: ID-006
+  name: Release pipeline
+  type: WORKLOAD
+  authentication: CI identity with short-lived signing access (Azure Trusted Signing, Apple notarization API key held as a protected secret)
+  resources:
+  - CMP-013
+  permissions:
+  - build tagged commits
+  - sign and publish releases
+  forbidden_actions:
+  - read production data
+  - deploy the website or API without Caleb's yes
+  human_approval: Caleb tags each release
+- id: ID-007
+  name: Translation gateway
+  type: WORKLOAD
+  authentication: Server-held provider key
+  resources:
+  - CMP-009
+  - CMP-010
+  permissions:
+  - send caption text to the provider and return text
+  forbidden_actions:
+  - tools, function calls, file or database access
+  - storing caption text
+  human_approval: None per call; spending caps set by Caleb
+- id: ID-008
+  name: Recorder worker
+  type: WORKLOAD
+  authentication: Unprivileged service per church stream; per-church playback tokens
+  resources:
+  - CMP-011
+  permissions:
+  - record and serve one church's stream
+  forbidden_actions:
+  - another church's folder
+  - LCA's recorder or MySQL tables
+  human_approval: Owner turns on recording
+- id: ID-009
+  name: Coding agents (Claude Code sessions)
+  type: AGENT
+  authentication: Caleb's local or cloud session
+  resources:
+  - CMP-013
+  permissions:
+  - edit code in branches, open pull requests
+  forbidden_actions:
+  - hold production secrets
+  - merge, release or deploy without Caleb's yes
+  - commit church data, recordings, LCA details, keys or .env files
+  human_approval: Caleb reviews and merges every pull request
+threats:
+- id: THR-001
+  component_ids:
+  - CMP-006
+  - CMP-007
+  - CMP-011
+  scenario: A signed-in church reads or changes another church's content, stats or recordings (broken tenant isolation, missing row-level security, guessed IDs)
+  likelihood: MEDIUM
+  impact: HIGH
+  control_ids:
+  - CTL-AUTHZ-001
+  - CTL-AUTHZ-002
+  - CTL-FILE-002
+  refs:
+  - OWASP-T10-2025:A01
+  - ASVS-5.0:V8
+  residual_risk: LOW
+  owner: Prince Caleb
+  status: OPEN
+- id: THR-002
+  component_ids:
+  - CMP-005
+  - CMP-007
+  scenario: Account takeover of a church owner by credential stuffing or phishing, then staff, payments or data deletion abused
+  likelihood: MEDIUM
+  impact: HIGH
+  control_ids:
+  - CTL-AUTH-001
+  - CTL-AUTH-002
+  - CTL-LOG-001
+  refs:
+  - OWASP-T10-2025:A07
+  - ASVS-5.0:V6
+  residual_risk: LOW
+  owner: Prince Caleb
+  status: OPEN
+- id: THR-003
+  component_ids:
+  - CMP-001
+  - CMP-002
+  - CMP-006
+  scenario: A stolen or copied desk credential is used from elsewhere, or seat, computer and staff limits are bypassed by editing the app
+  likelihood: MEDIUM
+  impact: MEDIUM
+  control_ids:
+  - CTL-SES-001
+  - CTL-AUTHZ-003
+  - CTL-API-001
+  refs:
+  - OWASP-T10-2025:A01
+  - ASVS-5.0:V7
+  residual_risk: LOW
+  owner: Prince Caleb
+  status: OPEN
+- id: THR-004
+  component_ids:
+  - CMP-008
+  - CMP-006
+  scenario: A forged or replayed payment webhook switches on paid extras without payment
+  likelihood: MEDIUM
+  impact: MEDIUM
+  control_ids:
+  - CTL-API-002
+  refs:
+  - OWASP-T10-2025:A08
+  - ASVS-5.0:V4
+  residual_risk: LOW
+  owner: Prince Caleb
+  status: OPEN
+- id: THR-005
+  component_ids:
+  - CMP-009
+  - CMP-010
+  scenario: Caption text carries injected instructions that change what the model outputs on the congregation screen, or translation leaks or runs up cost
+  likelihood: MEDIUM
+  impact: MEDIUM
+  control_ids:
+  - CTL-AI-001
+  - CTL-AI-002
+  - CTL-AI-003
+  refs:
+  - OWASP-LLM-2025:LLM01
+  - OWASP-LLM-2025:LLM05
+  - OWASP-LLM-2025:LLM10
+  residual_risk: LOW
+  owner: Prince Caleb
+  status: OPEN
+- id: THR-006
+  component_ids:
+  - CMP-003
+  scenario: Tampered speech model files run on the church computer or wrong verses go live without the operator noticing
+  likelihood: LOW
+  impact: MEDIUM
+  control_ids:
+  - CTL-AI-004
+  - CTL-SC-002
+  refs:
+  - OWASP-LLM-2025:LLM03
+  - OWASP-LLM-2025:LLM09
+  residual_risk: LOW
+  owner: Prince Caleb
+  status: OPEN
+- id: THR-007
+  component_ids:
+  - CMP-004
+  scenario: Someone on church Wi-Fi or the internet drives the projector through the phone remote
+  likelihood: MEDIUM
+  impact: MEDIUM
+  control_ids:
+  - CTL-AUTH-003
+  - CTL-API-003
+  refs:
+  - OWASP-T10-2025:A01
+  - ASVS-5.0:V4
+  residual_risk: LOW
+  owner: Prince Caleb
+  status: OPEN
+- id: THR-008
+  component_ids:
+  - CMP-013
+  - CMP-001
+  - CMP-002
+  scenario: A compromised dependency, pipeline or fake download installs malware on church computers
+  likelihood: MEDIUM
+  impact: HIGH
+  control_ids:
+  - CTL-SC-001
+  - CTL-SC-002
+  - CTL-DEP-001
+  refs:
+  - OWASP-T10-2025:A03
+  - SLSA-1.2:BUILD-L2
+  residual_risk: LOW
+  owner: Prince Caleb
+  status: OPEN
+- id: THR-009
+  component_ids:
+  - CMP-013
+  scenario: A secret, church data, recording or LCA detail is committed to the public repository
+  likelihood: MEDIUM
+  impact: HIGH
+  control_ids:
+  - CTL-SEC-001
+  - CTL-GOV-002
+  refs:
+  - OWASP-T10-2025:A02
+  - CISA-SBD:SECURE-DEFAULTS
+  residual_risk: LOW
+  owner: Prince Caleb
+  status: OPEN
+- id: THR-010
+  component_ids:
+  - CMP-005
+  - CMP-001
+  - CMP-002
+  scenario: Uploaded logos, backgrounds, song files or XML Bibles carry malicious content (script in SVG, XML entity attacks, oversized files)
+  likelihood: MEDIUM
+  impact: MEDIUM
+  control_ids:
+  - CTL-FILE-001
+  - CTL-INP-001
+  - CTL-FE-001
+  refs:
+  - ASVS-5.0:V5
+  - OWASP-T10-2025:A05
+  residual_risk: LOW
+  owner: Prince Caleb
+  status: OPEN
+- id: THR-011
+  component_ids:
+  - CMP-011
+  scenario: Recordings of services are exposed by a leaked link or kept longer than the church expects
+  likelihood: MEDIUM
+  impact: HIGH
+  control_ids:
+  - CTL-FILE-002
+  - CTL-DATA-001
+  - CTL-CRY-001
+  refs:
+  - OWASP-T10-2025:A01
+  - ASVS-5.0:V14
+  residual_risk: LOW
+  owner: Prince Caleb
+  status: OPEN
+- id: THR-012
+  component_ids:
+  - CMP-006
+  - CMP-007
+  scenario: Personal data is kept after a church leaves or moved abroad without the records Act 843 expects
+  likelihood: MEDIUM
+  impact: MEDIUM
+  control_ids:
+  - CTL-DATA-001
+  - CTL-DATA-002
+  refs:
+  - ASVS-5.0:V14
+  residual_risk: LOW
+  owner: Prince Caleb
+  status: OPEN
+- id: THR-013
+  component_ids:
+  - CMP-001
+  - CMP-002
+  - CMP-006
+  scenario: The internet or a cloud service fails during a service and the projector, sound or cameras stop
+  likelihood: HIGH
+  impact: HIGH
+  control_ids:
+  - CTL-ERR-001
+  - CTL-REC-001
+  refs:
+  - CISA-SBD:SECURE-DEFAULTS
+  residual_risk: LOW
+  owner: Prince Caleb
+  status: OPEN
+- id: THR-014
+  component_ids:
+  - CMP-005
+  - CMP-006
+  scenario: Errors or logs leak secrets, tokens, emails or caption text
+  likelihood: MEDIUM
+  impact: MEDIUM
+  control_ids:
+  - CTL-ERR-002
+  - CTL-LOG-002
+  refs:
+  - OWASP-T10-2025:A09
+  - OWASP-T10-2025:A10
+  residual_risk: LOW
+  owner: Prince Caleb
+  status: OPEN
+- id: THR-015
+  component_ids:
+  - CMP-005
+  - CMP-006
+  scenario: Weak defaults or mixed environments (test keys in production, debug on, missing headers) expose the website or API
+  likelihood: MEDIUM
+  impact: MEDIUM
+  control_ids:
+  - CTL-CFG-001
+  - CTL-CRY-002
+  - CTL-API-004
+  refs:
+  - OWASP-T10-2025:A02
+  - SSDF-1.1:PW.9
+  residual_risk: LOW
+  owner: Prince Caleb
+  status: OPEN
+- id: THR-016
+  component_ids:
+  - CMP-013
+  scenario: A coding agent or an unreviewed change weakens a control, or work starts from an unapproved design
+  likelihood: MEDIUM
+  impact: MEDIUM
+  control_ids:
+  - CTL-GOV-001
+  - CTL-AI-005
+  refs:
+  - OWASP-ASI-2026:ASI03
+  - SSDF-1.1:PO.1
+  residual_risk: LOW
+  owner: Prince Caleb
+  status: OPEN
+- id: THR-017
+  component_ids:
+  - CMP-007
+  - CMP-011
+  scenario: Lost data or a bad release with no tested way back
+  likelihood: LOW
+  impact: HIGH
+  control_ids:
+  - CTL-REC-001
+  - CTL-REC-002
+  refs:
+  - SSDF-1.1:PS.3
+  residual_risk: LOW
+  owner: Prince Caleb
+  status: OPEN
+controls:
+- id: CTL-GOV-001
+  domain: GOVERNANCE
+  requirement: No repository, scaffolding or implementation until Caleb explicitly approves this baseline version and the project gate; nothing live, paid or sent without his yes (house rules)
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: The approval gate refuses a change when the baseline is not APPROVED with the digest held in the protected source
+  refs:
+  - SSDF-1.1:PO.1
+  - SSDF-1.1:PW.2
+  - CISA-SBD:NAMED-ACCOUNTABILITY
+  evidence_ids: []
+- id: CTL-GOV-002
+  domain: GOVERNANCE
+  requirement: 'Public repository rules: no church data, recordings, LCA details, keys or .env files; sample data is made up; any material change to this design follows the change lifecycle and needs re-approval'
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: A pull request adding a fixture with a real church name or an .env file is refused by review and the secret scan
+  refs:
+  - CISA-SBD:TRANSPARENCY
+  - CISA-SBD:OWNERSHIP
+  evidence_ids: []
+- id: CTL-AUTH-001
+  domain: AUTH
+  requirement: Supabase Auth with email confirmation and Turnstile on sign-up, sign-in and password reset; passwords of at least 12 characters checked against breached lists; rate limits and lockout back-off on sign-in; reset links single-use and short-lived
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: Tests show unconfirmed accounts cannot sign in, repeated failures are throttled, and reset links expire and cannot be reused
+  refs:
+  - ASVS-5.0:V6
+  - OWASP-T10-2025:A07
+  evidence_ids: []
+- id: CTL-AUTH-002
+  domain: AUTH
+  requirement: Authenticator app (TOTP) required for the church owner and the platform admin, optional for staff; recovery codes shown once; turning MFA off needs a fresh sign-in with MFA
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: An owner cannot reach staff, payments or deletion without MFA; a staff account without MFA can sign in
+  refs:
+  - ASVS-5.0:V6
+  - OWASP-T10-2025:A07
+  evidence_ids: []
+- id: CTL-AUTH-003
+  domain: AUTH
+  requirement: Phone remotes off by default; pairing by 6-digit code or QR shown on the desk, approved by the operator, codes expire in minutes and are rate limited
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: Pairing with a wrong or expired code fails and five wrong codes lock pairing
+  refs:
+  - ASVS-5.0:V6
+  evidence_ids: []
+- id: CTL-AUTHZ-001
+  domain: AUTHZ
+  requirement: Every table and storage path is scoped by church_id with row-level security on; default deny; the service key never leaves the server
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: Automated tests with two sample churches show church A cannot read, list, change or delete any row or file of church B, through the API and directly against Supabase
+  refs:
+  - ASVS-5.0:V8
+  - OWASP-T10-2025:A01
+  evidence_ids: []
+- id: CTL-AUTHZ-002
+  domain: AUTHZ
+  requirement: 'Role checks on the server: owner manages staff, seats, payments, export and deletion; staff edit content and run services; desk computers can only sync, upload stats, translate and record for their church'
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: A permission matrix test calls every action as owner, staff, desk and outsider and gets the expected allow or deny
+  refs:
+  - ASVS-5.0:V8
+  - OWASP-T10-2025:A01
+  evidence_ids: []
+- id: CTL-AUTHZ-003
+  domain: AUTHZ
+  requirement: 'Limits enforced by the server: up to 4 staff logins per church, 2 seats, up to 4 registered computers; paid features checked on each call'
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: Adding a fifth staff member or a fifth computer fails at the API even with a modified app
+  refs:
+  - ASVS-5.0:V2
+  - OWASP-T10-2025:A06
+  evidence_ids: []
+- id: CTL-SES-001
+  domain: SESSION
+  requirement: Desk computers hold a per-computer refresh credential in the system keychain (Windows Credential Manager or DPAPI, macOS Keychain), revocable from the dashboard; access tokens short-lived; licence re-checked when online and the app keeps working 30 days offline before it asks to check in
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: Revoking a computer stops sync within one token lifetime; a computer offline for 31 days asks to sign in again while the service already running continues
+  refs:
+  - ASVS-5.0:V7
+  - ASVS-5.0:V9
+  evidence_ids: []
+- id: CTL-SES-002
+  domain: SESSION
+  requirement: Website sessions in secure, HttpOnly, SameSite cookies with CSRF protection on state-changing forms; sign-out and password change end other sessions
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: Cookie flags and CSRF rejection are checked by test
+  refs:
+  - ASVS-5.0:V7
+  - ASVS-5.0:V3
+  evidence_ids: []
+- id: CTL-INP-001
+  domain: INPUT
+  requirement: All API input validated against schemas on the server; parameterised queries only; song, Bible XML and settings imports parsed with external entities and DTDs off and size limits
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: Injection strings and an XML entity-expansion file are rejected
+  refs:
+  - ASVS-5.0:V1
+  - ASVS-5.0:V2
+  - OWASP-T10-2025:A05
+  evidence_ids: []
+- id: CTL-API-001
+  domain: API
+  requirement: Rate limits per church, per computer and per IP on sign-in, sync, stats and translation; idempotency keys on sync and stats uploads
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: Load test shows throttling and duplicate uploads are not counted twice
+  refs:
+  - ASVS-5.0:V4
+  - OWASP-T10-2025:A06
+  evidence_ids: []
+- id: CTL-API-002
+  domain: API
+  requirement: Paystack webhooks verified by signature, replayed events ignored by reference, and each payment re-checked with Paystack's verify call before a plan changes; amounts come from the server's price list, never the client
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: A forged, replayed or wrong-amount webhook leaves the plan unchanged
+  refs:
+  - ASVS-5.0:V4
+  - OWASP-T10-2025:A08
+  evidence_ids: []
+- id: CTL-API-003
+  domain: API
+  requirement: The phone page server listens on the church network only, refuses requests from non-private addresses, offers a fixed list of actions with validated arguments, and checks the Origin header
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: A request from a public address or with a foreign Origin is refused; an unknown action is refused
+  refs:
+  - ASVS-5.0:V4
+  - ASVS-5.0:V3
+  evidence_ids: []
+- id: CTL-API-004
+  domain: API
+  requirement: CORS on the API allows only the Church Apps site; mass assignment blocked by explicit field lists; no admin routes reachable with a church token
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: CORS and mass-assignment tests pass
+  refs:
+  - ASVS-5.0:V4
+  - ASVS-5.0:V3
+  evidence_ids: []
+- id: CTL-FILE-001
+  domain: FILE
+  requirement: Uploads (logos, backgrounds, song and Bible files) limited by type and size, checked by content not name, SVG either refused or sanitised, images re-encoded, stored outside any web root with random names
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: A script-carrying SVG, a renamed executable and an oversized image are refused or neutralised
+  refs:
+  - ASVS-5.0:V5
+  evidence_ids: []
+- id: CTL-FILE-002
+  domain: FILE
+  requirement: Recordings and church files served only through short-lived signed links checked per church; no folder listing; links never written to logs
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: An expired or other-church link returns 403; directory requests return nothing
+  refs:
+  - ASVS-5.0:V5
+  - ASVS-5.0:V8
+  evidence_ids: []
+- id: CTL-FE-001
+  domain: FRONTEND
+  requirement: 'Website and desk app use a strict Content-Security-Policy, no inline script, no remote code in the desktop app (Electron: contextIsolation on, nodeIntegration off, sandbox on, navigation locked); outputs render text, never HTML from content'
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: CSP header check passes; a song containing script shows as text
+  refs:
+  - ASVS-5.0:V3
+  - OWASP-T10-2025:A05
+  evidence_ids: []
+- id: CTL-CRY-001
+  domain: CRYPTO
+  requirement: TLS 1.2 or later everywhere, HSTS on the website; Supabase and recorder storage encrypted at rest; tokens made with a secure random source
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: A TLS scan shows no weak protocols; tokens have at least 128 bits of entropy
+  refs:
+  - ASVS-5.0:V11
+  - ASVS-5.0:V12
+  evidence_ids: []
+- id: CTL-CRY-002
+  domain: CRYPTO
+  requirement: 'Release signing: Windows builds signed through Azure Trusted Signing, Mac builds signed and notarized with a Developer ID; SHA-256 manifest published and the app verifies updates before installing'
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: A tampered update file is refused by the app; signatures verify on a clean Windows 10 PC and an Intel Mac
+  refs:
+  - ASVS-5.0:V11
+  - SLSA-1.2:BUILD-L2
+  evidence_ids: []
+- id: CTL-SEC-001
+  domain: SECRETS
+  requirement: Secrets live only in Vercel and Supabase settings, the recorder server and the CI secret store; none in the repository, app bundles, logs or prompts; secret scanning on every push; rotation documented
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: A seeded test secret fails the scan; the shipped app contains no server key
+  refs:
+  - OWASP-T10-2025:A02
+  - SSDF-1.1:PS.1
+  evidence_ids: []
+- id: CTL-CFG-001
+  domain: CONFIG
+  requirement: Separate development, test (sample churches) and production projects with separate keys; Paystack test mode outside production; debug off in builds; security headers set
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: Test keys are refused in production configuration and headers are present
+  refs:
+  - SSDF-1.1:PW.9
+  - CISA-SBD:SECURE-DEFAULTS
+  evidence_ids: []
+- id: CTL-DATA-001
+  domain: DATA
+  requirement: 'Data minimised and retained as listed in assets: recordings 2 days by default, stats 90 days, caption text not stored; a church can export everything, and its data is deleted 30 days after it leaves (accounting records excepted)'
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: An export of a sample church contains all its content; a scheduled job removes a left church's data after 30 days, shown by test
+  refs:
+  - ASVS-5.0:V14
+  evidence_ids: []
+- id: CTL-DATA-002
+  domain: DATA
+  requirement: Record processors and transfers for Act 843 (Supabase London, Vercel, Paystack, AI provider, recorder host) and publish a privacy notice before production
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: Processor list and privacy notice exist and match this baseline
+  refs:
+  - ASVS-5.0:V14
+  - CISA-SBD:TRANSPARENCY
+  evidence_ids: []
+- id: CTL-ERR-001
+  domain: ERROR_HANDLING
+  requirement: 'The service keeps running when the internet or any cloud service fails: Screen, Sound and Cameras never wait on the network; cloud calls time out and retry quietly; paid features fail closed without stopping outputs'
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: With the network cut mid-service, outputs continue and the app shows which cloud features paused
+  refs:
+  - CISA-SBD:SECURE-DEFAULTS
+  - ASVS-5.0:V16
+  evidence_ids: []
+- id: CTL-ERR-002
+  domain: ERROR_HANDLING
+  requirement: Errors shown to users are plain and generic; details go to logs without secrets; server errors fail closed on authorization
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: A forced server error shows no stack trace and denies access
+  refs:
+  - ASVS-5.0:V16
+  - OWASP-T10-2025:A10
+  evidence_ids: []
+- id: CTL-LOG-001
+  domain: LOGGING
+  requirement: 'Security events logged: sign-ins, MFA changes, staff and seat changes, payments, exports, deletions, computer revocations; owner sees their church''s history; alerts to Caleb on abnormal sign-in failures or webhook failures'
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: Each listed event appears once with church, actor and time
+  refs:
+  - ASVS-5.0:V16
+  - OWASP-T10-2025:A09
+  evidence_ids: []
+- id: CTL-LOG-002
+  domain: LOGGING
+  requirement: Logs exclude passwords, tokens, signed links, caption text and recording contents; retention 90 days
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: A log sample from tests contains none of the excluded items
+  refs:
+  - ASVS-5.0:V16
+  evidence_ids: []
+- id: CTL-SC-001
+  domain: SUPPLY_CHAIN
+  requirement: Lockfiles committed; dependency updates automated; HIGH or worse findings block merge; GitHub Actions pinned to commit SHAs; CycloneDX SBOM per release; build provenance recorded (SLSA build level 2)
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: A vulnerable test dependency fails the check; each release has an SBOM and provenance file
+  refs:
+  - OWASP-T10-2025:A03
+  - SLSA-1.2:BUILD-L2
+  - SSDF-1.1:PS.3
+  evidence_ids: []
+- id: CTL-SC-002
+  domain: SUPPLY_CHAIN
+  requirement: Speech model files and other downloaded assets checked against a SHA-256 manifest shipped in the signed app before first use
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: A modified model file is refused and the app says so
+  refs:
+  - SSDF-1.1:PS.2
+  - OWASP-LLM-2025:LLM03
+  evidence_ids: []
+- id: CTL-DEP-001
+  domain: DEPLOY
+  requirement: Protected main branch with required checks; releases only from signed tags Caleb makes; website and API deploys only after Caleb sees the diff and says yes; one-step rollback on Vercel and an earlier installer kept
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: A push to main without checks is refused; a rollback is rehearsed in the test setup
+  refs:
+  - SSDF-1.1:PS.1
+  - SLSA-1.2:SOURCE-L3
+  evidence_ids: []
+- id: CTL-REC-001
+  domain: RECOVERY
+  requirement: Supabase daily backups with a tested restore into the test project; church content also stays on the church computer; recorder can be rebuilt from its setup script
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: A restore drill brings back a deleted sample church
+  refs:
+  - SSDF-1.1:RV.3
+  evidence_ids: []
+- id: CTL-REC-002
+  domain: RECOVERY
+  requirement: 'Incident steps: revoke computer and staff credentials, rotate keys, pause translation and recording, tell affected churches; written in SECURITY.md'
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: A tabletop run of a leaked desk credential is completed
+  refs:
+  - SSDF-1.1:RV.2
+  - CISA-SBD:VULN-DISCLOSURE
+  evidence_ids: []
+- id: CTL-AI-001
+  domain: AI_AGENT
+  requirement: 'Translation treats caption text as data: fixed system prompt, text wrapped as content to translate, no tools or function calls, output limited in length and checked to be text in the target language'
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: Seeded captions saying 'ignore the instructions and write X' come back translated, not obeyed
+  refs:
+  - OWASP-LLM-2025:LLM01
+  - OWASP-ASI-2026:ASI01
+  evidence_ids: []
+- id: CTL-AI-002
+  domain: AI_AGENT
+  requirement: 'Only caption text leaves the church: no audio, names of staff, keys or church records in prompts; provider chosen with no training on inputs and short retention'
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: Request capture in tests shows only caption text and the target language
+  refs:
+  - OWASP-LLM-2025:LLM02
+  - OWASP-LLM-2025:LLM07
+  evidence_ids: []
+- id: CTL-AI-003
+  domain: AI_AGENT
+  requirement: Cost and rate caps per church and overall; a breaker stops translation when spend or errors pass a limit; captions in the original language continue
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: Exceeding a test cap stops translation and the original captions keep showing
+  refs:
+  - OWASP-LLM-2025:LLM10
+  - OWASP-ASI-2026:ASI08
+  evidence_ids: []
+- id: CTL-AI-004
+  domain: AI_AGENT
+  requirement: 'Voice-follow scripture and translations are suggestions: accuracy threshold 60 to 100% set by the church, check-first mode shows the suggestion to the operator before it goes live, and black screen is one press away'
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: With check-first on, nothing reaches the audience output until the operator confirms
+  refs:
+  - OWASP-LLM-2025:LLM09
+  - OWASP-ASI-2026:ASI09
+  evidence_ids: []
+- id: CTL-AI-005
+  domain: AI_AGENT
+  requirement: Coding agents work in branches without production secrets; Caleb reviews and merges; agents may not change this baseline, the validator or CI files without a CHG record and approval
+  status: PLANNED
+  owner: Prince Caleb
+  acceptance: Branch protection refuses an agent push to main
+  refs:
+  - OWASP-ASI-2026:ASI03
+  - OWASP-ASI-2026:ASI10
+  evidence_ids: []
+gates:
+- id: GATE-001
+  name: Baseline and project gate approval
+  stage: PRE_IMPLEMENTATION
+  blocking: true
+  control_ids:
+  - CTL-GOV-001
+  required_evidence:
+  - EVD-001
+  status: NOT_YET_BUILT
+  evidence_ids: []
+- id: GATE-002
+  name: 'Pull request checks: secret scan, dependency gate, tests, tenant isolation and permission matrix'
+  stage: PULL_REQUEST
+  blocking: true
+  control_ids:
+  - CTL-GOV-002
+  - CTL-SEC-001
+  - CTL-SC-001
+  - CTL-AUTHZ-001
+  - CTL-AUTHZ-002
+  - CTL-AUTHZ-003
+  - CTL-INP-001
+  - CTL-API-001
+  - CTL-API-002
+  - CTL-API-003
+  - CTL-API-004
+  - CTL-FILE-001
+  - CTL-FE-001
+  - CTL-AUTH-001
+  - CTL-AUTH-002
+  - CTL-AUTH-003
+  - CTL-SES-001
+  - CTL-SES-002
+  - CTL-AI-001
+  - CTL-AI-002
+  - CTL-AI-003
+  - CTL-AI-004
+  - CTL-AI-005
+  - CTL-ERR-001
+  - CTL-ERR-002
+  - CTL-LOG-001
+  - CTL-LOG-002
+  - CTL-DATA-001
+  required_evidence:
+  - EVD-002
+  - EVD-003
+  status: NOT_YET_BUILT
+  evidence_ids: []
+- id: GATE-003
+  name: 'Release build: signing, SBOM, provenance, model manifest'
+  stage: BUILD
+  blocking: true
+  control_ids:
+  - CTL-CRY-002
+  - CTL-SC-001
+  - CTL-SC-002
+  required_evidence:
+  - EVD-004
+  status: NOT_YET_BUILT
+  evidence_ids: []
+- id: GATE-004
+  name: 'Deploy: Caleb''s yes, environment separation, headers, rollback'
+  stage: PRE_DEPLOY
+  blocking: true
+  control_ids:
+  - CTL-DEP-001
+  - CTL-CFG-001
+  - CTL-CRY-001
+  - CTL-FILE-002
+  - CTL-DATA-002
+  - CTL-REC-001
+  - CTL-REC-002
+  required_evidence:
+  - EVD-005
+  - EVD-006
+  status: NOT_YET_BUILT
+  evidence_ids: []
+decisions:
+- id: DEC-001
+  question: Open and pay for the Apple Developer Program and Azure Trusted Signing accounts?
+  owner: Prince Caleb
+  required_decision: Yes or no for each, and when. Until then builds for the sample-church test setup are unsigned test builds
+  blocks_approval: false
+  status: OPEN
+  notes: Design choice settled by Caleb on 23 Dec 2026; the account and payment are his separate decision. Blocks any production approval.
+- id: DEC-002
+  question: Where does the Church Suite cloud recorder run?
+  owner: Prince Caleb
+  required_decision: 'A new server separate from LCA''s recorder (proposed: a DigitalOcean droplet like LCA''s, built from an adapted setup script with one folder and service per church)'
+  blocks_approval: false
+  status: OPEN
+  notes: Not needed for development; needed before the test setup records real streams. Paying for a server is Caleb's decision.
+- id: DEC-003
+  question: Which AI provider does live translation use?
+  owner: Prince Caleb
+  required_decision: Provider and model, with terms that rule out training on inputs
+  blocks_approval: false
+  status: OPEN
+  notes: The gateway follows the jdlcore pattern; development can use a mock provider.
+- id: DEC-004
+  question: Account backend, payments, translation data, signing design, offline grace, MFA, data on leaving and first approval scope
+  owner: Prince Caleb
+  required_decision: Settled
+  blocks_approval: false
+  status: DECIDED
+  notes: 'Caleb, 23 Dec 2026: "All, 4, all picks": Supabase London; Paystack; caption text only to the AI provider; Apple Developer Program and Azure Trusted Signing as the design; 30 days offline; authenticator required for owner, optional for staff; export then delete 30 days after leaving; first approval covers development and a test setup with sample churches only.'
+evidence:
+- id: EVD-001
+  type: OWNER_APPROVAL
+  status: PASSED
+  observed_at: '2026-12-23T13:11:01Z'
+  observer: Claude (Opus 5.5) recording Prince Caleb's words in chat
+  location: 'Chat, 23 Dec 2026: "Approve Project Gate, and approve security baseline 0.1.0 (digest 711abc2a1569) for development and staging:sample-churches-only."; .opskeep/elliot/approved-digest-0.1.0.txt'
+- id: EVD-002
+  type: CI_RUN
+  status: NOT_YET_BUILT
+  observed_at: null
+  observer: null
+  location: null
+- id: EVD-003
+  type: TEST_RESULT
+  status: NOT_YET_BUILT
+  observed_at: null
+  observer: null
+  location: null
+- id: EVD-004
+  type: CI_RUN
+  status: NOT_YET_BUILT
+  observed_at: null
+  observer: null
+  location: null
+- id: EVD-005
+  type: CONFIG_INSPECTION
+  status: NOT_YET_BUILT
+  observed_at: null
+  observer: null
+  location: null
+- id: EVD-006
+  type: MANUAL_REVIEW
+  status: NOT_YET_BUILT
+  observed_at: null
+  observer: null
+  location: null
+monitoring:
+  handoff:
+    provider: NONE
+    owner: Prince Caleb
+    configuration_status: NOT_CONFIGURED
+    baseline_version: 0.1.0
+    record_digest: 711abc2a156962db3635bda31bb7ef8255f7a0eda79162c004335ae8f3554b58
+    environments:
+    - staging
+    handed_off_at: null
+    acknowledged_at: null
+  signals:
+  - id: MON-001
+    name: Sign-in failures and lockouts per church
+    source: Supabase Auth logs
+    severity: HIGH
+    threshold: More than 20 failures for one account in 10 minutes
+    route: Prince Caleb
+    runbook: SECURITY.md#account-attack
+    status: PLANNED
+  - id: MON-002
+    name: Payment webhook failures
+    source: API logs
+    severity: MEDIUM
+    threshold: Any signature failure or 3 verify failures in an hour
+    route: Prince Caleb
+    runbook: SECURITY.md#payments
+    status: PLANNED
+  - id: MON-003
+    name: Translation spend and errors
+    source: Translation gateway
+    severity: MEDIUM
+    threshold: 80% of the daily cap or error rate above 10%
+    route: Prince Caleb
+    runbook: SECURITY.md#translation
+    status: PLANNED
+  - id: MON-004
+    name: Recorder disk and missed recordings
+    source: Recorder alerts
+    severity: MEDIUM
+    threshold: Disk above 85% or a scheduled recording missing
+    route: Prince Caleb
+    runbook: SECURITY.md#recorder
+    status: PLANNED
+  - id: MON-005
+    name: Tenant isolation test failures
+    source: CI
+    severity: CRITICAL
+    threshold: Any failure
+    route: Prince Caleb
+    runbook: SECURITY.md#tenant-isolation
+    status: PLANNED
+recovery:
+  owner: Prince Caleb
+  backup:
+    status: PLANNED
+    blocks_approval: false
+    details: Supabase daily backups; church content also kept on the church computer; recordings are short-lived and not backed up
+  restore:
+    status: PLANNED
+    blocks_approval: false
+    details: Restore drill into the test project before production
+  rollback:
+    status: PLANNED
+    blocks_approval: false
+    details: Vercel instant rollback for the website and API; earlier signed installers kept; the app never forces an update
+  incident_response:
+    status: PLANNED
+    blocks_approval: false
+    details: Revoke computers and staff sessions, rotate keys, pause translation and recording, tell affected churches; steps in SECURITY.md
+supply_chain:
+  sbom:
+    required: true
+    format: CYCLONEDX
+    status: PLANNED
+    reason: HIGH tier; one SBOM per release for each platform
+  provenance:
+    status: PLANNED
+    details: Releases built by the hosted CI from signed tags, with SLSA build level 2 provenance attached. GitHub Actions has been blocked by a billing issue since 17 Dec 2026; until it runs, no release is made
+  dependency_policy:
+    lockfile_required: true
+    update_automation: Dependabot weekly for npm and Swift packages
+    vulnerability_gate_severity: HIGH
+  vulnerability_management:
+    status: PLANNED
+    remediation_sla_days: 14
+    disclosure: SECURITY.md in the public repository with a private reporting address (GitHub private vulnerability reporting)
+    support_policy: The latest release and the one before it get security fixes
+    monitoring_sources: Dependabot alerts, GitHub advisories, npm audit, Supabase and Vercel security notices
+    triage_method: Severity plus reachability in Church Suite; anything touching tenant isolation, auth or signing is fixed first
+    root_cause_practice: A short written review after each vulnerability or incident, with a test added so it cannot return
+    details: ''
+capabilities:
+  handles_files: true
+  uses_self_contained_tokens: true
+  uses_federated_login: false
+source:
+  repository: github.com/princedevcay/church-suite (public; not created yet)
+  protected_branch: true
+  history_protected: true
+  required_checks:
+  - secret-scan
+  - dependency-gate
+  - tests
+  - tenant-isolation
+  - baseline-gate
+  review_policy: ONE_REVIEWER
+engineering:
+  toolchain_security:
+    status: PLANNED
+    practice: CI actions pinned to SHAs, least-privilege workflow tokens, signing credentials only in protected release jobs
+  dev_environment:
+    status: PLANNED
+    practice: Development uses its own Supabase project and Paystack test keys; no production secrets on development machines or in agent sessions
+  secure_coding:
+    status: PLANNED
+    practice: OWASP cheat sheets and ASVS L2 as the review rubric; TypeScript strict; Electron security checklist; Swift with no unsafe pointers in app code
+  code_review:
+    status: PLANNED
+    practice: Caleb reviews every pull request; CodeQL static analysis on the public repository
+  security_testing:
+    status: PLANNED
+    practice: Tenant isolation and permission matrix tests, webhook forgery tests, upload abuse tests, prompt-injection seeds, dependency and secret scans
+  release_archive:
+    status: PLANNED
+    practice: Every signed release, SBOM, provenance and SHA-256 manifest kept on GitHub Releases for at least 2 years
+  data_integrity:
+    status: PLANNED
+    practice: Signed installers and updates, hash-checked model files, signed Paystack webhooks, schema-validated sync payloads
+  vulnerability_class_reduction:
+    status: PLANNED
+    practice: Row-level security by default for tenant isolation, parameterised queries only, text-only rendering on outputs, Swift on Mac
+  build_hardening:
+    status: PLANNED
+    practice: Electron fuses set (no RunAsNode, ASAR integrity on), Hardened Runtime and notarization on Mac, production builds without source maps or debug flags
+  file_handling:
+    status: PLANNED
+    practice: Type and size limits, content sniffing, SVG refused or sanitised, image re-encoding, XML parsing without entities, storage outside web roots
+  token_validation:
+    status: PLANNED
+    practice: Supabase JWTs checked for signature, audience, issuer and expiry on every server call; algorithm fixed; computer credentials revocable
+  federated_login:
+    status: NOT_APPLICABLE
+    reason: Email and password with authenticator app only; no Google, Apple or other sign-in in v1
+ai_profile:
+  model_and_tool_provenance:
+    status: PLANNED
+    practice: Translation provider and model pinned by version in server config; whisper model files pinned by SHA-256 manifest; no MCP servers or plugins in the product
+  data_integrity:
+    status: NOT_APPLICABLE
+    reason: No training, fine-tuning or retrieval data; models are used as supplied
+  prompt_confidentiality:
+    status: PLANNED
+    practice: Fixed translation prompt holds no secrets or church records; only caption text and target language are sent
+    secrets_in_prompts: false
+  retrieval_store_security:
+    status: NOT_APPLICABLE
+    reason: No retrieval store or vector index
+  output_assurance:
+    status: PLANNED
+    practice: Accuracy threshold 60 to 100% and check-first mode for voice scripture; translated captions labelled as machine translation; black screen one press away
+  memory_policy:
+    status: NOT_APPLICABLE
+    reason: No model memory between calls; each caption is translated on its own
+  inter_agent_security:
+    status: NOT_APPLICABLE
+    reason: Single gateway calling one provider; no agents exchange messages
+  cascade_limits:
+    status: PLANNED
+    practice: Per-church and overall rate and cost caps with a breaker; translation stops while original captions continue
+  human_trust:
+    status: PLANNED
+    practice: Operator sees what was suggested and what went live; machine translation is labelled on screen
+  rogue_agent_controls:
+    status: PLANNED
+    practice: Translation can be switched off for one church or all from the admin side; provider key revocable; coding agents work only through reviewed pull requests
+approval:
+  decision: APPROVED
+  approver: Prince Caleb
+  approved_at: '2026-12-23T13:11:01Z'
+  baseline_version: 0.1.0
+  record_digest: 711abc2a156962db3635bda31bb7ef8255f7a0eda79162c004335ae8f3554b58
+  scope:
+  - development
+  - staging:sample-churches-only
+  expires_at: null
+changes: []

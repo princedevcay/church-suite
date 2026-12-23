@@ -1,0 +1,972 @@
+{
+  "schema": "opskeep.project-gate/state@1",
+  "project": {
+    "name": "Church Suite",
+    "slug": "church-suite",
+    "one_liner": "One installable desktop app for the church media desk, with optional church management, website and app services shown as sample features.",
+    "created": "2026-12-23"
+  },
+  "strategy": {
+    "constraint": {
+      "statement": "Caleb's church media tools are separate programs, folders and scripts, so a church media desk has to install, open and learn each one on its own, and most need Caleb to set them up by hand.",
+      "evidence": "Hook-up Player is set up by copying a folder and .bat files to each church PC; Pulp Screen, Shape It and the ATEM phone control are separate installs or pages; church-apps PG-019 says Caleb sets up each Hook-up Player."
+    },
+    "forces": {
+      "push": "Sunday morning the volunteer juggles several windows and launchers; setup needs Caleb on site.",
+      "pull": "One app on the media desk PC that does scripture, lyrics, stream rewind, sound and cameras.",
+      "anxiety": "Will it run on our old PC and slow internet? Is the download safe? Who helps on a Sunday if it breaks?",
+      "habit": "Separate tools, WhatsApp groups and the one member who knows computers."
+    },
+    "existing_assets": [
+      "Pulp Screen (Electron desktop app, v0.1.0 built)",
+      "Hook-up Player (working at LCA Accra, mpv scripts plus cloud recorder)",
+      "Shape It (browser EQ, live on church-apps.vercel.app)",
+      "ATEM phone control (in use at LCA)",
+      "Church Apps showcase site (live)",
+      "Church Management (live at LCA)",
+      "Reference flow from a competitor demo (summary saved 23 Dec 2026)"
+    ],
+    "bet": {
+      "belief": "a church media desk will adopt one app it can install and set up itself",
+      "wager": "a few weeks",
+      "expected_outcome": "churches outside LCA Accra run their Sunday from it without Caleb on site",
+      "leading_indicator": "churches that finish setup on their own and use it each week"
+    },
+    "outcomes": [
+      "A church media desk runs scripture, lyrics, stream rewind, sound and cameras from one app",
+      "Churches set it up themselves without Caleb on site",
+      "Churches ask for Church Management, a website or an app from the samples they saw"
+    ]
+  },
+  "intent": [
+    {
+      "label": "Product",
+      "value": "Desktop app for the church media desk"
+    },
+    {
+      "label": "Primary user",
+      "value": "Media desk volunteers, mixed skill"
+    },
+    {
+      "label": "Usage",
+      "value": "Weekly, live during services"
+    },
+    {
+      "label": "Primary job",
+      "value": "Run what the church sees and hears during the service"
+    },
+    {
+      "label": "Platform",
+      "value": "Windows and Mac desktop, phone remotes"
+    }
+  ],
+  "character": [
+    {
+      "trait": "Trustworthy",
+      "score": 95
+    },
+    {
+      "trait": "Friendly",
+      "score": 85
+    },
+    {
+      "trait": "Fast",
+      "score": 80
+    },
+    {
+      "trait": "Expressive",
+      "score": 35
+    }
+  ],
+  "decisions": [
+    {
+      "id": "PG-001",
+      "area": "strategy",
+      "title": "Constraint",
+      "status": "CONFIRMED",
+      "value": "Caleb's church media tools are separate programs, folders and scripts, so a church media desk has to install, open and learn each one on its own, and most need Caleb to set them up by hand.",
+      "confirmed_via": "interview",
+      "rationale": "Stated in the workshop."
+    },
+    {
+      "id": "PG-002",
+      "area": "strategy",
+      "title": "The bet",
+      "status": "CONFIRMED",
+      "value": "We believe a church media desk will adopt one app it can install and set up itself, so we are betting a few weeks of build that churches outside LCA Accra run their Sunday from it without Caleb on site; we will watch how many churches finish setup on their own and keep using it each week.",
+      "rationale": "You left the bet and the wager to me; this is my proposal.",
+      "depends_on": [
+        "PG-001"
+      ],
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-003",
+      "area": "project",
+      "title": "One installable desktop app",
+      "status": "CONFIRMED",
+      "value": "One app the church installs on the media desk computer, for Windows and Mac. It replaces the separate programs, folders and launchers.",
+      "confirmed_via": "interview",
+      "rationale": "Caleb: a single app."
+    },
+    {
+      "id": "PG-004",
+      "area": "project",
+      "title": "Modules inside the app",
+      "status": "SUPERSEDED",
+      "value": "Four modules: Screen (Pulp Screen: scripture suggestions, verses, lyrics and slides on the projector and stream), Stream rewind (Hook-up Player: rewind and recording during the live service), Sound (Shape It: EQ), Cameras (ATEM switcher control, with phone buttons).",
+      "rationale": "Replaced by PG-038: cloud recorder and stream stats added to v1.",
+      "depends_on": [
+        "PG-003"
+      ],
+      "question": "Reconsider: Modules inside the app",
+      "reopened_because": "Caleb, 23 Dec 2026: Add the cloud recorder and the stream stats to v1, rebuilt for each church, with each church's recordings and stats kept apart from LCA's."
+    },
+    {
+      "id": "PG-005",
+      "area": "project",
+      "title": "Kept out of the suite",
+      "status": "CONFIRMED",
+      "value": "OnAir is not part of the suite. Quekall and Bible Adventure stay separate apps with their own installs.",
+      "confirmed_via": "interview",
+      "rationale": "Caleb: keep Quekall and Bible separate; OnAir isn't part."
+    },
+    {
+      "id": "PG-006",
+      "area": "project",
+      "title": "Optional church services",
+      "status": "CONFIRMED",
+      "value": "Church Management, Church Website Design and Church App Development are optional extras, not prebuilt. Each shows sample features a church can have (for example pledges, attendance, sermons, live streaming, member app, push notifications). The church ticks what it wants and requests a quote or demo.",
+      "confirmed_via": "interview",
+      "rationale": "Caleb: something they choose, showing samples of features.",
+      "depends_on": [
+        "PG-003"
+      ]
+    },
+    {
+      "id": "PG-007",
+      "area": "ux",
+      "title": "Where the optional services appear",
+      "status": "CONFIRMED",
+      "rationale": "Decides whether the app itself sells the services or only the website does.",
+      "depends_on": [
+        "PG-006"
+      ],
+      "question": "Where should churches see and choose the optional services?",
+      "options": [
+        {
+          "value": "both",
+          "label": "In the app and on the website",
+          "hint": "An 'Add more for your church' page in the app, plus the church-apps site (recommended)"
+        },
+        {
+          "value": "app",
+          "label": "In the app only",
+          "hint": "The website keeps its current pages"
+        },
+        {
+          "value": "site",
+          "label": "On the website only",
+          "hint": "The app stays purely a media tool"
+        }
+      ],
+      "value": "In the app and on the website",
+      "choice": "both",
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-008",
+      "area": "project",
+      "title": "How the suite is paid for",
+      "status": "CONFIRMED",
+      "rationale": "Sets the download, any licence step and the website wording. church-apps currently promises everything is free to try.",
+      "depends_on": [
+        "PG-003"
+      ],
+      "question": "How do churches pay? (Prices, plans and the early-access discount are set by you; nothing is copied from the reference.)",
+      "options": [
+        {
+          "value": "free_cloud_paid",
+          "label": "Free full app, paid cloud extras",
+          "hint": "Like the reference: cloud sync and live translation are paid because they cost server money (recommended)"
+        },
+        {
+          "value": "free",
+          "label": "Everything free",
+          "hint": "Paid setup or support only"
+        },
+        {
+          "value": "licence",
+          "label": "Paid yearly licence per church",
+          "hint": "Free trial first"
+        }
+      ],
+      "value": "Free full app, paid cloud extras",
+      "choice": "free_cloud_paid",
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-009",
+      "area": "project",
+      "title": "Mac version",
+      "status": "CONFIRMED",
+      "rationale": "Pulp Screen exists twice today: Electron (Windows and Mac) and a native Swift Mac app.",
+      "depends_on": [
+        "PG-003"
+      ],
+      "question": "How should the Mac version be built?",
+      "options": [
+        {
+          "value": "electron",
+          "label": "One Electron app for both",
+          "hint": "One codebase, faster to build (recommended)"
+        },
+        {
+          "value": "swift",
+          "label": "Native Swift on Mac, Electron on Windows",
+          "hint": "Better on Mac, two apps to maintain"
+        }
+      ],
+      "value": "Native Swift on Mac, Electron on Windows",
+      "choice": "swift",
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-010",
+      "area": "project",
+      "title": "Built on Pulp Screen's app",
+      "status": "SUPERSEDED",
+      "value": "The suite grows out of Pulp Screen's Electron app, which becomes the Screen module. The other tools are rebuilt as modules inside it, not launched as separate programs.",
+      "rationale": "Replaced by PG-037 to match PG-009 (native Swift on Mac).",
+      "depends_on": [
+        "PG-003",
+        "PG-009"
+      ]
+    },
+    {
+      "id": "PG-011",
+      "area": "users",
+      "title": "Who uses it",
+      "status": "CONFIRMED",
+      "value": "Church media desk volunteers of mixed skill, on a shared church computer, mostly once a week on Sunday, often on slow internet.",
+      "confirmed_via": "interview",
+      "rationale": "Workshop answers."
+    },
+    {
+      "id": "PG-012",
+      "area": "ux",
+      "title": "Persistent sidebar",
+      "status": "CONFIRMED",
+      "value": "A left sidebar with Home and one entry per module, always visible.",
+      "confirmed_via": "interview",
+      "rationale": "Workshop choice: sidebar.",
+      "depends_on": [
+        "PG-003"
+      ]
+    },
+    {
+      "id": "PG-013",
+      "area": "screens",
+      "title": "Home is the service view",
+      "status": "CONFIRMED",
+      "value": "Home shows the whole service at a glance: what is on the projector, whether the stream is live and rewinding, camera in use, sound status. Each tile opens its module.",
+      "rationale": "Main activity is monitoring during a live service.",
+      "depends_on": [
+        "PG-012"
+      ],
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-014",
+      "area": "ux",
+      "title": "Live outputs are guarded",
+      "status": "CONFIRMED",
+      "value": "Anything the congregation or stream sees is marked LIVE. Sending to the projector or stream needs a deliberate action; going to black is always one press away. Edits to songs and slides have undo.",
+      "rationale": "High stakes: mistakes happen in front of the church.",
+      "depends_on": [
+        "PG-013"
+      ],
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-015",
+      "area": "ux",
+      "title": "Works offline",
+      "status": "CONFIRMED",
+      "value": "Screen, Sound and Cameras work with no internet. Only stream rewind and updates need a connection, and they say so plainly when it drops.",
+      "rationale": "Slow or missing church internet.",
+      "depends_on": [
+        "PG-003"
+      ],
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-016",
+      "area": "ux",
+      "title": "No personal accounts",
+      "status": "SUPERSEDED",
+      "value": "No sign-in for volunteers: settings belong to the church install. Phone remotes pair with a code, as Pulp Screen does now.",
+      "rationale": "Replaced by PG-030: the reference flow uses a church account with staff logins.",
+      "depends_on": [
+        "PG-003"
+      ]
+    },
+    {
+      "id": "PG-017",
+      "area": "ux",
+      "title": "First-run setup the church can do",
+      "status": "CONFIRMED",
+      "value": "A first-run guide asks which modules the church uses, where the church keeps its files on this computer, connects the stream, cameras and projector, and hides unused modules.",
+      "rationale": "The constraint is that setup needs Caleb on site. Unchanged by the cloud recorder; file location added from the reference features Caleb put in v1. Proposed: confirm on the dashboard.",
+      "depends_on": [
+        "PG-001",
+        "PG-038"
+      ],
+      "confirmed_via": "gate_approval"
+    },
+    {
+      "id": "PG-018",
+      "area": "visual",
+      "title": "Church Apps look and logo style",
+      "status": "CONFIRMED",
+      "value": "Same family as the Church Apps site: warm ivory, Manrope with Instrument Serif headings, the same logo style. Red as the accent.",
+      "confirmed_via": "interview",
+      "rationale": "Caleb: use the church-app theme and logo style; accent red."
+    },
+    {
+      "id": "PG-019",
+      "area": "visual",
+      "title": "Light and dark themes",
+      "status": "CONFIRMED",
+      "value": "Both themes, switchable; dark suits a dim media booth during the service.",
+      "confirmed_via": "interview",
+      "rationale": "Workshop choice: both."
+    },
+    {
+      "id": "PG-020",
+      "area": "visual",
+      "title": "Friendly, trustworthy, fast",
+      "status": "CONFIRMED",
+      "value": "Elevated cards, plain words, no jargon; buttons say what they do.",
+      "confirmed_via": "interview",
+      "rationale": "Workshop choices.",
+      "depends_on": [
+        "PG-018"
+      ]
+    },
+    {
+      "id": "PG-021",
+      "area": "accessibility",
+      "title": "Readable at a glance",
+      "status": "CONFIRMED",
+      "value": "WCAG 2.2 AA, 44px controls, large status text readable from a step back, never colour alone for LIVE.",
+      "rationale": "Busy volunteers glance at it mid-service.",
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-022",
+      "area": "responsive",
+      "title": "Window sizes and outputs",
+      "status": "CONFIRMED",
+      "value": "Main window works from 1280 by 720 up. Projector and stream outputs are separate full-screen windows. Phone remotes are small web pages on the church Wi-Fi.",
+      "rationale": "Desktop app with extra outputs.",
+      "depends_on": [
+        "PG-003"
+      ],
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-023",
+      "area": "project",
+      "title": "Safe installer",
+      "status": "CONFIRMED",
+      "value": "Signed installers for Windows and Mac with published SHA-256 checksums, tested on older PCs (Windows 10, Intel Macs).",
+      "rationale": "Anxiety: is the download safe, will it run on our old PC. Signing costs money each year.",
+      "depends_on": [
+        "PG-003"
+      ],
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-024",
+      "area": "project",
+      "title": "Working name",
+      "status": "CONFIRMED",
+      "value": "Church Suite, until Caleb picks a name.",
+      "rationale": "No name given yet.",
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-025",
+      "area": "project",
+      "title": "Church Apps site updated separately",
+      "status": "SUPERSEDED",
+      "value": "The church-apps website is changed in its own reopened gate to show the suite and the optional services.",
+      "rationale": "Replaced by PG-036: the website now also holds sign-up and the church dashboard.",
+      "depends_on": [
+        "PG-006"
+      ]
+    },
+    {
+      "id": "PG-026",
+      "area": "project",
+      "title": "Church account on the website",
+      "status": "CONFIRMED",
+      "value": "A church signs up on the website with email, church name and password, and confirms its email before it can sign in (stops bots).",
+      "rationale": "From the reference demo flow (23 Dec 2026).",
+      "depends_on": [
+        "PG-003"
+      ],
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-027",
+      "area": "screens",
+      "title": "Church dashboard on the website",
+      "status": "CONFIRMED",
+      "value": "After sign-in the church sees a web dashboard with the Windows and Mac downloads, the system requirements, its licence and its staff.",
+      "rationale": "From the reference demo flow (23 Dec 2026).",
+      "depends_on": [
+        "PG-026"
+      ],
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-028",
+      "area": "project",
+      "title": "Church name and logo carry into the app",
+      "status": "CONFIRMED",
+      "value": "The church name and logo set in the account appear in the desktop app after sign-in, on outputs and lower thirds.",
+      "rationale": "From the reference demo flow (23 Dec 2026).",
+      "depends_on": [
+        "PG-026"
+      ],
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-029",
+      "area": "project",
+      "title": "Computers and seats per church",
+      "status": "CONFIRMED",
+      "rationale": "The reference allows 2 full seats on up to 4 computers (church and home). The numbers are a business choice.",
+      "depends_on": [
+        "PG-026"
+      ],
+      "question": "How many computers can one church install the app on?",
+      "options": [
+        {
+          "value": "ref",
+          "label": "2 seats, up to 4 computers",
+          "hint": "Same limits as the reference flow"
+        },
+        {
+          "value": "plan",
+          "label": "Set by plan",
+          "hint": "Free plan fewer, paid plan more"
+        },
+        {
+          "value": "unlimited",
+          "label": "No limit per church",
+          "hint": "Simplest; no seat checks"
+        }
+      ],
+      "value": "2 seats, up to 4 computers",
+      "choice": "ref",
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-030",
+      "area": "ux",
+      "title": "Staff logins instead of a shared password",
+      "status": "CONFIRMED",
+      "value": "The church account owner invites staff, each with their own login, instead of sharing one password. The app on the shared media desk stays signed in to the church, so the weekly volunteer does not need a login to run the service.",
+      "rationale": "From the reference demo flow (23 Dec 2026). Replaces PG-016.",
+      "depends_on": [
+        "PG-026"
+      ],
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-031",
+      "area": "project",
+      "title": "Early-access key",
+      "status": "CONFIRMED",
+      "value": "An early-access key entered at sign-up or in the dashboard gives a discount. Amount and terms are set by Caleb.",
+      "rationale": "From the reference demo flow (23 Dec 2026).",
+      "depends_on": [
+        "PG-008",
+        "PG-026"
+      ],
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-032",
+      "area": "project",
+      "title": "Installers",
+      "status": "CONFIRMED",
+      "value": "Mac: a disk image where the app is dragged to Applications. Windows: a normal installer. Both linked from the church dashboard.",
+      "rationale": "From the reference demo flow (23 Dec 2026).",
+      "depends_on": [
+        "PG-023",
+        "PG-027"
+      ],
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-033",
+      "area": "project",
+      "title": "Outputs",
+      "status": "CONFIRMED",
+      "value": "Separate outputs for audience screen, stage (pulpit) screen, lobby screen and a stream lower third, to any connected screen first. The stage screen has a custom layout, and stage messages can flash and change colour. When the screen is cleared it shows the church logo or a chosen background. DeckLink and NDI outputs follow once their licence terms are accepted (Pulp Screen DEC-003).",
+      "rationale": "Caleb, 23 Dec 2026: \"All, 4, all picks\". All reference features join v1, including the custom stage layout, flashing stage messages and the logo or background on a cleared screen.",
+      "depends_on": [
+        "PG-038"
+      ],
+      "confirmed_via": "interview"
+    },
+    {
+      "id": "PG-034",
+      "area": "project",
+      "title": "Service tools",
+      "status": "CONFIRMED",
+      "value": "Up to 8 timers, stage messages to the pulpit, live captions from a microphone, voice-follow scripture with spoken next and previous verse commands (grows from Pulp Screen's sermon listening) with an accuracy setting from 60 to 100% and a check-first mode that shows a suggestion to the operator before it goes on screen, a phone companion paired by QR code with a custom link name and sermon notes members can download, YouTube chapters made from the captions, backups, built-in help and a feedback button.",
+      "rationale": "Caleb, 23 Dec 2026: \"All, 4, all picks\". All reference features join v1, including the voice accuracy setting, check-first mode, custom QR link name and sermon notes download.",
+      "depends_on": [
+        "PG-038"
+      ],
+      "confirmed_via": "interview"
+    },
+    {
+      "id": "PG-035",
+      "area": "ux",
+      "title": "Works offline after sign-in",
+      "status": "CONFIRMED",
+      "value": "The app needs the internet only to sign in the first time, check the licence now and then, and for cloud sync, translation, updates and stream rewind. A Sunday service never stops because the internet dropped.",
+      "depends_on": [
+        "PG-015",
+        "PG-026"
+      ],
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-036",
+      "area": "project",
+      "title": "Website holds sign-up and dashboard",
+      "status": "CONFIRMED",
+      "value": "Sign-up, the church dashboard and downloads live on the Church Apps website, changed through its own reopened gate. Optional services stay there too (see PG-007).",
+      "depends_on": [
+        "PG-026",
+        "PG-027"
+      ],
+      "confirmed_via": "explicit"
+    },
+    {
+      "id": "PG-037",
+      "area": "project",
+      "title": "Built on both Pulp Screen apps",
+      "status": "CONFIRMED",
+      "confirmed_via": "interview",
+      "value": "Windows: the suite grows out of Pulp Screen's Electron app, which becomes the Screen module. Mac: it grows out of Pulp Screen's native Swift app (macos-swift/). On both, the other tools are rebuilt as modules inside the app, not launched as separate programs. Two apps kept in step on features.",
+      "rationale": "Caleb, 23 Dec 2026: \"I didn't pick on electron app for both platforms\".",
+      "depends_on": [
+        "PG-003",
+        "PG-009"
+      ]
+    },
+    {
+      "id": "PG-038",
+      "area": "project",
+      "title": "Modules inside the app, with cloud recording and stats",
+      "status": "CONFIRMED",
+      "confirmed_via": "interview",
+      "value": "Four modules: Screen (Pulp Screen: scripture suggestions, verses, lyrics and slides on the projector and stream), Stream rewind (Hook-up Player: rewind during the live service, plus a cloud recorder so a recording starts from the beginning of the service, and stream stats showing how the stream held up), Sound (Shape It: EQ), Cameras (ATEM switcher control, with phone buttons). The cloud recorder and stream stats are rebuilt for each church: each church's recordings and stats are kept apart from every other church's and from LCA's existing recorder and database.",
+      "rationale": "Caleb, 23 Dec 2026: \"Add the cloud recorder and the stream stats to v1, rebuilt for each church, with each church's recordings and stats kept apart from LCA's.\"",
+      "depends_on": [
+        "PG-003"
+      ]
+    },
+    {
+      "id": "PG-039",
+      "area": "project",
+      "title": "Song library and Bibles",
+      "status": "CONFIRMED",
+      "confirmed_via": "interview",
+      "value": "Songs carry section tags ([Verse], [Chorus] and so on), author and CCLI number fields, and can be imported. A church keeps several playlists and can insert a song or slide at a chosen place. Bibles can be imported from XML, the church picks a default translation, and the translation name is shown on screen.",
+      "rationale": "Caleb, 23 Dec 2026: \"All, 4, all picks\". Item 1: all the reference features join v1.",
+      "depends_on": [
+        "PG-038"
+      ]
+    },
+    {
+      "id": "PG-040",
+      "area": "visual",
+      "title": "Editable text layouts and backgrounds",
+      "status": "CONFIRMED",
+      "confirmed_via": "interview",
+      "value": "Text layouts for lyrics and scripture are editable, and the church can upload its own backgrounds. These sit inside the Church Apps look (PG-018) and keep the readable sizes in PG-021.",
+      "rationale": "Caleb, 23 Dec 2026: \"All, 4, all picks\". Item 1: all the reference features join v1.",
+      "depends_on": [
+        "PG-018",
+        "PG-038"
+      ]
+    },
+    {
+      "id": "PG-041",
+      "area": "ux",
+      "title": "Operator tools",
+      "status": "CONFIRMED",
+      "confirmed_via": "interview",
+      "value": "Keyboard shortcuts for the main live actions, a choice of where the church's files are stored, and service planning: the order of service is built ahead of Sunday and run from in order.",
+      "rationale": "Caleb, 23 Dec 2026: \"All, 4, all picks\". Item 1: all the reference features join v1.",
+      "depends_on": [
+        "PG-038"
+      ]
+    },
+    {
+      "id": "PG-042",
+      "area": "project",
+      "title": "Staff limit",
+      "status": "CONFIRMED",
+      "confirmed_via": "interview",
+      "value": "Up to 4 staff logins per church, on top of the church account owner seat rules in PG-029.",
+      "rationale": "Caleb, 23 Dec 2026: \"All, 4, all picks\". Item 2: 4 staff logins per church.",
+      "depends_on": [
+        "PG-030",
+        "PG-029"
+      ]
+    },
+    {
+      "id": "PG-043",
+      "area": "project",
+      "title": "Security choices for the security design",
+      "status": "CONFIRMED",
+      "confirmed_via": "interview",
+      "value": "Church accounts, sync and recordings on Supabase in its London region; payments through Paystack; for live translation only caption text goes to the AI provider, audio stays in the church; code signing designed around the Apple Developer Program and Azure Trusted Signing (opening or paying for those accounts is Caleb's separate decision); the app keeps working 30 days offline before it must check the licence; an authenticator app is required for the church owner and optional for staff; when a church leaves it can export its data, which is deleted 30 days later; the first security approval covers development and a test setup with sample churches only. Detail lives in security-baseline.yaml.",
+      "rationale": "Caleb, 23 Dec 2026: \"All, 4, all picks\". Item 3: security list items 1 to 7 and 9 take the recommended picks.",
+      "depends_on": [
+        "PG-026",
+        "PG-008",
+        "PG-035"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "directions": [
+    {
+      "id": "A",
+      "name": "Sunday Morning Desk",
+      "tagline": "The Church Apps look, made into a calm desk app.",
+      "fit": "Carries the Church Apps site straight into the app, so the brand matches what churches already saw. Light by default for bright church offices, with a warm dark theme for the booth.",
+      "tradeoffs": "Light by default can glare in a dark booth until someone switches theme.",
+      "preview": {
+        "nav": "sidebar",
+        "density": 2,
+        "radius": 14,
+        "surface": "elevated",
+        "serif": true,
+        "palette": {
+          "bg": "#faf6ef",
+          "surface": "#ffffff",
+          "accent": "#a3241c",
+          "ink": "#1f1a14",
+          "line": "#e6ddcf"
+        }
+      },
+      "foundation": {
+        "Theme": "Light first, warm dark",
+        "Navigation": "Left sidebar",
+        "Content width": "Fluid",
+        "Density": "Medium",
+        "Corner radius": "14px",
+        "Typography": "Instrument Serif headings, Manrope",
+        "Primary interaction": "Service view tiles and module panels",
+        "Mobile strategy": "Phone remotes only",
+        "Animation": "Gentle, off with reduced motion",
+        "Icons": "Lucide"
+      },
+      "tokens": {
+        "color": {
+          "bg": "#faf6ef",
+          "surface": "#ffffff",
+          "border": "#e6ddcf",
+          "text": "#1f1a14",
+          "muted": "#655b51",
+          "primary": "#a3241c",
+          "primary_contrast": "#ffffff",
+          "success": "#0f6a3b",
+          "warning": "#7a4700",
+          "danger": "#a11d12"
+        },
+        "color_dark": {
+          "bg": "#15110d",
+          "surface": "#211b16",
+          "border": "#3a312a",
+          "text": "#f3ece2",
+          "muted": "#b8ab9b",
+          "primary": "#f08a74",
+          "primary_contrast": "#1a0d08",
+          "success": "#66d19a",
+          "warning": "#f2c26b",
+          "danger": "#ff9d92"
+        },
+        "radius": {
+          "sm": 8,
+          "md": 14,
+          "lg": 20
+        },
+        "font": {
+          "sans": "Manrope, system-ui, sans-serif",
+          "serif": "Instrument Serif, Georgia, serif",
+          "mono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+        },
+        "space": {
+          "unit": 4
+        },
+        "density": {
+          "row_height": 44
+        }
+      }
+    },
+    {
+      "id": "B",
+      "name": "Booth at Night",
+      "tagline": "Dark first, built for the dim media booth.",
+      "fit": "Most use is live during the service in a darkened booth, where a dark app does not light up the volunteer or glare. LIVE red stands out sharply.",
+      "tradeoffs": "Looks less like the Church Apps site at first glance; the light theme is the secondary one.",
+      "preview": {
+        "nav": "sidebar",
+        "density": 2,
+        "radius": 12,
+        "surface": "elevated",
+        "palette": {
+          "bg": "#111316",
+          "surface": "#1b1e23",
+          "accent": "#ff7a6b",
+          "ink": "#eef0f3",
+          "line": "#2d323a"
+        }
+      },
+      "foundation": {
+        "Theme": "Dark first, light available",
+        "Navigation": "Left sidebar",
+        "Content width": "Fluid",
+        "Density": "Medium",
+        "Corner radius": "12px",
+        "Typography": "Manrope throughout, serif only for the logo",
+        "Primary interaction": "Service view tiles and module panels",
+        "Mobile strategy": "Phone remotes only",
+        "Animation": "Functional only",
+        "Icons": "Lucide"
+      },
+      "tokens": {
+        "color": {
+          "bg": "#f7f5f2",
+          "surface": "#ffffff",
+          "border": "#e3ded7",
+          "text": "#1b1e23",
+          "muted": "#5d636c",
+          "primary": "#b3261e",
+          "primary_contrast": "#ffffff",
+          "success": "#0f6a3b",
+          "warning": "#7a4700",
+          "danger": "#a11d12"
+        },
+        "color_dark": {
+          "bg": "#111316",
+          "surface": "#1b1e23",
+          "border": "#2d323a",
+          "text": "#eef0f3",
+          "muted": "#a3a9b3",
+          "primary": "#ff7a6b",
+          "primary_contrast": "#1a0b08",
+          "success": "#66d19a",
+          "warning": "#f2c26b",
+          "danger": "#ff9d92"
+        },
+        "radius": {
+          "sm": 8,
+          "md": 14,
+          "lg": 20
+        },
+        "font": {
+          "sans": "Manrope, system-ui, sans-serif",
+          "serif": "Instrument Serif, Georgia, serif",
+          "mono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+        },
+        "space": {
+          "unit": 4
+        },
+        "density": {
+          "row_height": 44
+        }
+      }
+    },
+    {
+      "id": "C",
+      "name": "Big Buttons",
+      "tagline": "Large, plain controls for first-time volunteers.",
+      "fit": "For churches where the volunteer changes every week: huge labelled buttons, one task per screen, almost nothing to learn.",
+      "tradeoffs": "Fewer things on screen at once; experienced operators will find it slow.",
+      "preview": {
+        "nav": "sidebar",
+        "density": 1,
+        "radius": 20,
+        "surface": "elevated",
+        "palette": {
+          "bg": "#ffffff",
+          "surface": "#f6f3ee",
+          "accent": "#c62828",
+          "ink": "#141414",
+          "line": "#e5e0d8"
+        }
+      },
+      "foundation": {
+        "Theme": "Light first, high-contrast dark",
+        "Navigation": "Left sidebar with large labels",
+        "Content width": "Fluid",
+        "Density": "Low",
+        "Corner radius": "20px",
+        "Typography": "Manrope, large sizes",
+        "Primary interaction": "Big task buttons",
+        "Mobile strategy": "Phone remotes only",
+        "Animation": "Minimal",
+        "Icons": "Lucide, large"
+      },
+      "tokens": {
+        "color": {
+          "bg": "#ffffff",
+          "surface": "#f6f3ee",
+          "border": "#e5e0d8",
+          "text": "#141414",
+          "muted": "#5a5a5a",
+          "primary": "#c62828",
+          "primary_contrast": "#ffffff",
+          "success": "#0f6a3b",
+          "warning": "#7a4700",
+          "danger": "#a11d12"
+        },
+        "color_dark": {
+          "bg": "#141414",
+          "surface": "#1f1f1f",
+          "border": "#363636",
+          "text": "#f5f5f5",
+          "muted": "#b3b3b3",
+          "primary": "#ff6b5e",
+          "primary_contrast": "#1a0806",
+          "success": "#66d19a",
+          "warning": "#f2c26b",
+          "danger": "#ff9d92"
+        },
+        "radius": {
+          "sm": 8,
+          "md": 14,
+          "lg": 20
+        },
+        "font": {
+          "sans": "Manrope, system-ui, sans-serif",
+          "serif": "Instrument Serif, Georgia, serif",
+          "mono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+        },
+        "space": {
+          "unit": 4
+        },
+        "density": {
+          "row_height": 44
+        }
+      }
+    }
+  ],
+  "selected_direction": "A",
+  "risks": [
+    {
+      "text": "Speech recognition for scripture is untested on typical church PCs; old PCs may be too slow.",
+      "severity": "high"
+    },
+    {
+      "text": "Stream rewind depends on a cloud recorder and the LCA site today; other churches need their own recorder and stats home.",
+      "severity": "high"
+    },
+    {
+      "text": "Code signing for Windows and Mac costs money every year; unsigned installers raise safety warnings.",
+      "severity": "med"
+    },
+    {
+      "text": "ATEM control is tied to ATEM software 10.2.1 on Intel Macs.",
+      "severity": "med"
+    },
+    {
+      "text": "Caleb's reference transcript has not been received; it may change scope or look.",
+      "severity": "med"
+    },
+    {
+      "text": "Accounts, licences and payments move the suite to a higher security tier: email verification, password storage, seat checks and staff invites all need the Elliot gate.",
+      "severity": "high"
+    },
+    {
+      "text": "The reference is another company's product: use its flow only. Name, branding, wording and prices must be our own.",
+      "severity": "med"
+    },
+    {
+      "text": "Live captions and translation need a speech and translation service with running costs; offline captions on old PCs may be slow.",
+      "severity": "med"
+    },
+    {
+      "text": "A cloud recorder per church adds running server and storage costs, and holds recordings of services (people, worship music) that need retention limits and access control.",
+      "severity": "high"
+    },
+    {
+      "text": "Imported Bibles and song lyrics may be under copyright; each church needs its own licences (for example CCLI). The app records the CCLI number but does not grant a licence.",
+      "severity": "medium"
+    },
+    {
+      "text": "The 4-staff limit and the 2-seat, 4-computer limit must be enforced by the server, not only by the app, or they are easy to bypass.",
+      "severity": "medium"
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "AS-01",
+      "text": "The suite holds exactly four modules: Screen, Stream rewind, Sound and Cameras."
+    },
+    {
+      "id": "AS-02",
+      "text": "Optional services are sold through a quote or demo request, not bought in the app."
+    },
+    {
+      "id": "AS-03",
+      "text": "The reference flow (sign-up, dashboard, licence, staff logins, installers, desktop features) is the pattern to follow, as Caleb said."
+    },
+    {
+      "id": "AS-04",
+      "text": "No price, plan name or limit is copied from the reference; Caleb sets them."
+    }
+  ],
+  "gate": {
+    "status": "approved",
+    "history": [
+      {
+        "at": "2026-12-23T09:20:06Z",
+        "event": "changes_requested",
+        "detail": ""
+      },
+      {
+        "at": "2026-12-23T09:37:43Z",
+        "event": "approved",
+        "detail": "via chat"
+      },
+      {
+        "at": "2026-12-23T12:44:53Z",
+        "event": "reopened",
+        "detail": "PG-004: Caleb, 23 Dec 2026: Add the cloud recorder and the stream stats to v1, rebuilt for each church, with each church's recordings and stats kept apart from LCA's."
+      },
+      {
+        "at": "2026-12-23T13:10:23Z",
+        "event": "approved",
+        "detail": "via chat"
+      }
+    ],
+    "approved_at": "2026-12-23T13:10:23Z",
+    "approval_method": "chat",
+    "approval_quote": "Approve Project Gate, and approve security baseline 0.1.0 (digest 711abc2a1569) for development and staging:sample-churches-only."
+  }
+}
